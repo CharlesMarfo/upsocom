@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "@uploadthing/react/styles.css";
+
+/* Class-based dark mode: `dark:` utilities react to `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Brand palette — upsocom */
+  --brand-50: #eef5ff;
+  --brand-100: #d8e9ff;
+  --brand-200: #b3d5ff;
+  --brand-300: #82baff;
+  --brand-400: #4a97f5;
+  --brand-500: #1f78e0;
+  --brand-600: #0356c5;
+  --brand-700: #05439e;
+  --brand-800: #0b3678;
+  --brand-900: #0d2857;
+  --brand-950: #02060e;
+
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #02060e;
+  --surface: #f6f8fc;
+
+  /* Radius / shadows */
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-marquee: marquee var(--marquee-duration, 48s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.dark {
+  --background: var(--brand-950);
+  --foreground: #f2f5fa;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brand hero gradient — deep navy (#02060e) → brand blue (#0356c5) */
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #02060e 0%, #0b3678 55%, #0356c5 100%);
+}
+
+.text-gradient {
+  background-image: linear-gradient(120deg, #82baff 0%, #4a97f5 50%, #1f78e0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle dotted grid overlay, used on dark heroes */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-600);
+  color: #fff;
+}
+
+/* UploadThing upload button — brand styling (v7 renders a <label data-ut-element="button">) */
+label[data-ut-element="button"][data-state="ready"],
+label[data-ut-element="button"][data-state="readying"],
+label[data-ut-element="button"][data-state="uploading"] {
+  background-color: var(--brand-600);
+  box-shadow:
+    0 10px 15px -3px rgb(3 86 197 / 0.25),
+    0 4px 6px -4px rgb(3 86 197 / 0.25);
+}
+label[data-ut-element="button"][data-state="ready"]:hover,
+label[data-ut-element="button"][data-state="readying"]:hover,
+label[data-ut-element="button"][data-state="uploading"]:hover {
+  background-color: var(--brand-700);
+}
+label[data-ut-element="button"][data-state="uploading"]::after {
+  background-color: var(--brand-500);
+}
+label[data-ut-element="button"][data-state="disabled"] {
+  background-color: var(--brand-900);
+  cursor: not-allowed;
+}
+
+/*
+ * Responsive display utilities must beat their base counterparts
+ * (Tailwind v4 emits `.hidden`, `.flex`, `.grid` in a load order that can
+ * override `md:`/`lg:` variants). These unlayered rules always win over the
+ * `@layer utilities` output, guaranteeing breakpoint classes behave.
+ */
+@media (min-width: 40rem) {
+  .sm\:hidden {
+    display: none;
+  }
+  .sm\:flex {
+    display: flex;
+  }
+  .sm\:grid {
+    display: grid;
+  }
+  .sm\:block {
+    display: block;
+  }
+}
+@media (min-width: 48rem) {
+  .md\:hidden {
+    display: none;
+  }
+  .md\:flex {
+    display: flex;
+  }
+  .md\:grid {
+    display: grid;
+  }
+  .md\:block {
+    display: block;
+  }
+  .md\:flex-row {
+    flex-direction: row;
+  }
+  .md\:flex-col {
+    flex-direction: column;
+  }
+}
+@media (min-width: 64rem) {
+  .lg\:hidden {
+    display: none;
+  }
+  .lg\:flex {
+    display: flex;
+  }
+  .lg\:grid {
+    display: grid;
+  }
+  .lg\:block {
+    display: block;
+  }
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+  .lg\:flex-col {
+    flex-direction: column;
+  }
+}
