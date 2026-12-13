@@ -59,6 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site in your bro
 | `pnpm db:seed`         | Seed the initial admin user                    |
 | `pnpm check-all`       | Run lint + typecheck + format + build together |
 | `pnpm keep-alive:ping` | Ping the deployed service to keep it awake     |
+| `pnpm qr:generate`     | Regenerate `public/qr-upsocom.svg` + `.png`    |
 
 ## Content management
 
@@ -85,6 +86,32 @@ with the credentials from `ADMIN_EMAIL` / `ADMIN_PASSWORD`).
 - Form actions return a typed `ActionState` so validation errors show inline.
 - Route-level `error.tsx`, `loading.tsx`, and `not-found.tsx` boundaries cover the public site and
   the admin dashboard.
+
+## QR codes
+
+The site ships a **stable QR destination** so a printed code never has to change:
+
+- `GET /qr` redirects to the home page (with `utm_source=qr&utm_medium=print`). Point the QR here,
+  then change the redirect later if the landing page moves.
+- `GET /api/qr` generates a QR on demand. Examples:
+  - `/api/qr` — SVG of `https://upsocom.com/qr`
+  - `/api/qr?format=png&size=1024&download=1` — downloadable PNG
+  - `/api/qr?url=https://upsocom.com/contact` — QR for any absolute URL
+  - Optional: `ec=l|m|q|h` (error correction, default `h`), `margin=0–16`, `dark`/`light` hex colors.
+- `public/qr-upsocom.svg` and `public/qr-upsocom.png` are pre-generated print assets.
+
+Regenerate the static files after changing the domain:
+
+```bash
+pnpm qr:generate
+# or
+QR_URL=https://example.com/qr pnpm qr:generate
+```
+
+Printing tips: keep dark modules on a light background, leave a quiet zone of at least 4 modules,
+use error correction `H` when adding a logo, and always test with an iPhone and an Android device.
+The default target lives in `lib/content.ts` (`siteConfig.url`) — update it when the production
+domain changes.
 
 ## Deploying to Render
 
