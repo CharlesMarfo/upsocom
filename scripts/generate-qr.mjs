@@ -3,15 +3,22 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import QRCode from "qrcode";
 
-const QR_URL = "https://upsocom.vercel.app/qr";
+const origin = (
+  process.env.QR_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://upsocom.vercel.app"
+)
+  .trim()
+  .replace(/\/+$/, "");
 
-const target = (QR_URL || "https://upsocom.com/qr").trim();
+// QR_URL is a full target; the site URL needs the stable /qr path appended.
+const target = process.env.QR_URL ? origin : `${origin}/qr`;
 
 try {
   const url = new URL(target);
   if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Not http(s)");
 } catch {
-  console.error(`Invalid QR_URL: ${target}. Use an absolute http(s) URL.`);
+  console.error(`Invalid QR target: ${target}. Use an absolute http(s) URL.`);
   process.exit(1);
 }
 

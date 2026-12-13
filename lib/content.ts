@@ -1,9 +1,19 @@
+// Canonical, publicly reachable origin. Defaults to the current Vercel URL so
+// QR codes, sitemap, robots, and metadata all work before the .com domain is
+// connected. Set NEXT_PUBLIC_SITE_URL in the hosting env when you switch.
+// NEXT_PUBLIC_* is inlined at build time, so this is safe to import from client
+// components (e.g. the navbar).
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://upsocom.vercel.app").replace(
+  /\/+$/,
+  ""
+);
+
 export const siteConfig = {
   name: "UPSOCOM",
   tagline: "Digital solutions built for your business",
   description:
     "upsocom delivers web, mobile, and software development, USSD services, AI integration, and dependable IT support for growing businesses.",
-  url: "https://upsocom.com",
+  url: siteUrl,
   contact: {
     email: "hello@upsocom.com",
     phone: "+233 XX XXX XXXX",
