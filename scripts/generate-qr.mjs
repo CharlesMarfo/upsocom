@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 
 const QR_URL = "https://upsocom.vercel.app/qr";
 
-const target = (QR_URL ?? "https://upsocom.com/qr").trim();
+const target = (QR_URL || "https://upsocom.com/qr").trim();
 
 try {
   const url = new URL(target);
